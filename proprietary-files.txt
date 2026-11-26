@@ -492,8 +492,8 @@ vendor/lib64/libcvp2_hfi.so
 vendor/lib64/libcvp_common.so
 vendor/lib64/libexcal_core.so
 vendor/lib64/libexcal_system.so
-vendor/lib64/libgralloccore.so
-vendor/lib64/libgrallocutils.so
+# vendor/lib64/libgralloccore.so (built from hardware/qcom-caf/sm8250/display)
+# vendor/lib64/libgrallocutils.so (built from hardware/qcom-caf/sm8250/display)
 vendor/lib64/libipebpsstriping.so
 vendor/lib64/libiu456_datapath_processor.so
 vendor/lib64/libmmcamera_faceproc.so
@@ -761,29 +761,29 @@ vendor/lib/libhdr_tm.so
 vendor/lib64/libhdr_tm.so
 
 # Display (HWC)
-vendor/bin/hw/vendor.qti.hardware.display.composer-service
-vendor/lib/libqdutils.so
-vendor/lib/libsdmcore.so
-vendor/lib/libsdmutils.so
-vendor/lib64/libqdutils.so
-vendor/lib64/libsdmcore.so
-vendor/lib64/libsdmutils.so
+# vendor/bin/hw/vendor.qti.hardware.display.composer-service (built from hardware/qcom-caf/sm8250/display)
+# vendor/lib/libqdutils.so (built from hardware/qcom-caf/sm8250/display)
+# vendor/lib/libsdmcore.so (built from hardware/qcom-caf/sm8250/display)
+# vendor/lib/libsdmutils.so (built from hardware/qcom-caf/sm8250/display)
+# vendor/lib64/libqdutils.so (built from hardware/qcom-caf/sm8250/display)
+# vendor/lib64/libsdmcore.so (built from hardware/qcom-caf/sm8250/display)
+# vendor/lib64/libsdmutils.so (built from hardware/qcom-caf/sm8250/display)
 
 # Display (SDM)
-vendor/lib/libdisplayconfig.so
+# vendor/lib/libdisplayconfig.so (built from hardware/qcom-caf/sm8250/display)
 vendor/lib/libdisplayqos.so
 vendor/lib/libqseed3.so
-vendor/lib/libsdedrm.so
+# vendor/lib/libsdedrm.so (built from hardware/qcom-caf/sm8250/display)
 vendor/lib/libsdm-color.so
 vendor/lib/libsdm-colormgr-algo.so
 vendor/lib/libsdm-diag.so
 vendor/lib/libsdm-disp-vndapis.so
 vendor/lib/libsdmextension.so
 vendor/lib/libtinyxml2_1.so
-vendor/lib64/libdisplayconfig.so
+# vendor/lib64/libdisplayconfig.so (built from hardware/qcom-caf/sm8250/display)
 vendor/lib64/libdisplayqos.so
 vendor/lib64/libqseed3.so
-vendor/lib64/libsdedrm.so
+# vendor/lib64/libsdedrm.so (built from hardware/qcom-caf/sm8250/display)
 vendor/lib64/libsdm-color.so
 vendor/lib64/libsdm-colormgr-algo.so
 vendor/lib64/libsdm-diag.so
