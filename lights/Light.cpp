@@ -22,6 +22,8 @@
 #include "Light.h"
 #include <android-base/logging.h>
 #include <android-base/stringprintf.h>
+#include <algorithm>
+#include <array>
 #include <fstream>
 
 namespace android {
@@ -37,6 +39,10 @@ template <typename T>
 static void set(const std::string& path, const T& value) {
     std::ofstream file(path);
     file << value;
+    file.flush();
+    if (file.fail()) {
+        PLOG(ERROR) << "Failed to write " << value << " to " << path;
+    }
 }
 
 template <typename T>
@@ -85,69 +91,62 @@ void Light::handleRgb(const LightState& state, size_t index) {
         }
     }
 
-    std::map<std::string, int> colorValues;
-    colorValues["red"] = (stateToUse.color >> 16) & 0xff;
-    // lower green and blue brightness to adjust for the (lower) brightness of red
-    colorValues["green"] = ((stateToUse.color >> 8) & 0xff) / 2;
-    colorValues["blue"] = (stateToUse.color & 0xff) / 2;
+    // Channel order matters for the kernel's shared rgb node; keep it fixed.
+    static const std::array<std::string, 3> kColors = {"red", "green", "blue"};
+    std::array<int, 3> values = {
+            static_cast<int>((stateToUse.color >> 16) & 0xff),
+            // lower green and blue brightness to adjust for the (lower) brightness of red
+            static_cast<int>(((stateToUse.color >> 8) & 0xff) / 2),
+            static_cast<int>((stateToUse.color & 0xff) / 2),
+    };
 
     int onMs = stateToUse.flashMode == Flash::TIMED ? stateToUse.flashOnMs : 0;
     int offMs = stateToUse.flashMode == Flash::TIMED ? stateToUse.flashOffMs : 0;
 
-    // LUT has 63 entries, we could theoretically use them as 3 (colors) * 21 (steps).
-    // However, the last LUT entries don't seem to behave correctly for unknown
-    // reasons, so we use 17 steps for a total of 51 LUT entries only.
-    static constexpr int kRampSteps = 16;
-    static constexpr int kRampMaxStepDurationMs = 15;
-
     auto makeLedPath = [](const std::string& led, const std::string& op) -> std::string {
         return "/sys/class/leds/" + led + "/" + op;
     };
-    auto getScaledDutyPercent = [](int brightness) -> std::string {
-        std::string output;
-        for (int i = 0; i <= kRampSteps; i++) {
-            if (i != 0) {
-                output += ",";
-            }
-            output += std::to_string(i * 512 * brightness / (255 * kRampSteps));
-        }
-        return output;
-    };
 
-    // Disable all blinking before starting
-    for (const auto& entry : colorValues) {
-        set(makeLedPath(entry.first, "blink"), 0);
+    // Sony's leds-qti-tri-led limits current per colour: max_single_brightness when one
+    // colour is lit, max_mix_brightness when colours are mixed. Scale 0-255 into that.
+    int lit = 0;
+    for (int v : values) {
+        if (v > 0) lit++;
+    }
+    std::array<int, 3> levels;
+    for (size_t i = 0; i < kColors.size(); i++) {
+        int max = get(makeLedPath(kColors[i],
+                lit > 1 ? "max_mix_brightness" : "max_single_brightness"), -1);
+        if (max <= 0) {
+            max = get(makeLedPath(kColors[i], "max_brightness"), 255);
+        }
+        levels[i] = values[i] * max / 255;
+        if (values[i] > 0 && levels[i] == 0) levels[i] = 1;
     }
 
-    if (onMs > 0 && offMs > 0) {
-        int pauseLo, pauseHi, stepDuration, index = 0;
-        if (kRampMaxStepDurationMs * kRampSteps > onMs) {
-            stepDuration = onMs / kRampSteps;
-            pauseHi = 0;
-            pauseLo = offMs;
-        } else {
-            stepDuration = kRampMaxStepDurationMs;
-            pauseHi = onMs - kRampSteps * stepDuration;
-            pauseLo = offMs - kRampSteps * stepDuration;
-        }
+    // sync_state: 0 = not blinking, 1 = configure to blink, 2 = blinking. Writing 0
+    // always stops any running blink first.
+    static const std::string kSyncState = "/sys/class/leds/rgb/sync_state";
+    set(kSyncState, 0);
 
-        for (const auto& entry : colorValues) {
-            set(makeLedPath(entry.first, "lut_flags"), 95);
-            set(makeLedPath(entry.first, "start_idx"), index);
-            set(makeLedPath(entry.first, "duty_pcts"), getScaledDutyPercent(entry.second));
-            set(makeLedPath(entry.first, "pause_lo"), pauseLo);
-            set(makeLedPath(entry.first, "pause_hi"), pauseHi);
-            set(makeLedPath(entry.first, "ramp_step_ms"), stepDuration);
-            index += kRampSteps + 1;
+    if (onMs > 0 && offMs > 0 && lit > 0) {
+        set(kSyncState, 1);
+        for (size_t i = 0; i < kColors.size(); i++) {
+            set(makeLedPath(kColors[i], "brightness"), levels[i]);
+            if (levels[i] == 0) continue;
+            // Two-step pattern: lit, then off. The PWM is 9-bit (0-511) while brightness
+            // is 0-255, so double the pattern value to blink as bright as solid.
+            // The first entry is the low index, so its pause (pause_lo) is the on time.
+            // Pauses above 255 are taken as milliseconds by the driver.
+            set(makeLedPath(kColors[i], "lut_pwm"),
+                std::to_string(std::min(levels[i] * 2, 511)) + ",0");
+            set(makeLedPath(kColors[i], "pause_lo_multi"), onMs);
+            set(makeLedPath(kColors[i], "pause_hi_multi"), offMs);
         }
-
-        // Start blinking
-        for (const auto& entry : colorValues) {
-            set(makeLedPath(entry.first, "blink"), entry.second);
-        }
+        set("/sys/class/leds/rgb/start_blink", 1);
     } else {
-        for (const auto& entry : colorValues) {
-            set(makeLedPath(entry.first, "brightness"), entry.second);
+        for (size_t i = 0; i < kColors.size(); i++) {
+            set(makeLedPath(kColors[i], "brightness"), levels[i]);
         }
     }
 
