@@ -2896,8 +2896,9 @@
         <ctl name="HPHR_COMP Switch" value="1" />
         <ctl name="HPHL_RDAC Switch" value="1" />
         <ctl name="HPHR_RDAC Switch" value="1" />
-        <ctl name="RX_RX0 Digital Volume" value="75" />
-        <ctl name="RX_RX1 Digital Volume" value="75" />
+        <!-- 84 = 0 dB (stock 75 = -9 dB); same boost as the 5 III headphone mod -->
+        <ctl name="RX_RX0 Digital Volume" value="84" />
+        <ctl name="RX_RX1 Digital Volume" value="84" />
     </path>
 
     <path name="headphones-44.1">
