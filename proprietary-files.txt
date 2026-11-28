@@ -814,7 +814,8 @@ product/lib64/vendor.display.color@1.1.so
 product/lib64/vendor.display.color@1.2.so
 product/lib64/vendor.display.color@1.3.so
 vendor/bin/hw/vendor.display.color@1.0-service
-vendor/bin/ppd
+# ppd: legacy display post-processing daemon, nothing starts it
+#vendor/bin/ppd
 vendor/etc/init/vendor.display.color@1.0-service.rc
 vendor/lib/libdisp-aba.so
 vendor/lib/libmm-hdcpmgr.so
@@ -985,7 +986,8 @@ vendor/lib64/hw/vulkan.kona.so
 vendor/bin/hw/android.hardware.gnss@2.0-service-qti
 vendor/bin/loc_launcher
 vendor/bin/lowi-server
-vendor/bin/mlid
+# mlid: Wi-Fi scan bridge for Qualcomm TrustZoneAccessService (not shipped)
+#vendor/bin/mlid
 vendor/bin/slim_daemon
 vendor/bin/xtra-daemon
 vendor/bin/xtwifi-client
@@ -1079,19 +1081,20 @@ vendor/lib64/vendor.qti.gnss@3.0-service.so
 -product/priv-app/HotwordEnrollmentXGoogleHEXAGON/HotwordEnrollmentXGoogleHEXAGON.apk
 
 # IDD
-vendor/bin/hw/vendor.semc.system.idd@1.0-service
-vendor/bin/iddd
-vendor/etc/init/init.sony.idd.rc
-vendor/etc/init/vendor.semc.system.idd@1.0-service.rc
-vendor/etc/security/idd_config.pem
-vendor/etc/security/idd_report.pem
-vendor/etc/idd.fstab
-vendor/etc/iddd_user.conf
-vendor/lib/libidd.so
-vendor/lib/vendor.semc.system.idd@1.0.so
-vendor/lib64/libidd.so
+# IDD (Sony usage/crash data collector): daemon, HAL, rc, fstab and certs dropped; libidd replaced by a no-op stub (libidd/)
+#vendor/bin/hw/vendor.semc.system.idd@1.0-service
+#vendor/bin/iddd
+#vendor/etc/init/init.sony.idd.rc
+#vendor/etc/init/vendor.semc.system.idd@1.0-service.rc
+#vendor/etc/security/idd_config.pem
+#vendor/etc/security/idd_report.pem
+#vendor/etc/idd.fstab
+#vendor/etc/iddd_user.conf
+#vendor/lib/libidd.so
+#vendor/lib/vendor.semc.system.idd@1.0.so
+#vendor/lib64/libidd.so
 vendor/lib64/libprotobuf-c-idd.so
-vendor/lib64/vendor.semc.system.idd@1.0.so
+#vendor/lib64/vendor.semc.system.idd@1.0.so
 
 # IMS
 product/lib/lib-imsvideocodec.so
@@ -1253,9 +1256,10 @@ vendor/bin/keyprovd
 vendor/etc/init/init.keyprovd.rc
 
 # Kobjeventd
-vendor/bin/hw/kobjeventd
-vendor/lib/kobjeventd/touch_cover.so
-vendor/lib64/kobjeventd/touch_cover.so
+# kobjeventd: Style Cover uevent watcher; no rc and no SELinux domain even on stock, never runs
+#vendor/bin/hw/kobjeventd
+#vendor/lib/kobjeventd/touch_cover.so
+#vendor/lib64/kobjeventd/touch_cover.so
 
 # Listen
 vendor/lib/hw/sound_trigger.primary.kona.so
@@ -1416,7 +1420,8 @@ system/etc/permissions/qti_libpermissions.xml
 system/etc/permissions/qti_permissions.xml
 system/etc/sysconfig/qti_whitelist.xml
 vendor/bin/irsc_util
-vendor/bin/mlog_qmi_service
+# mlog_qmi_service: modem log forwarder, debug only
+#vendor/bin/mlog_qmi_service
 vendor/etc/sec_config
 vendor/lib/libdiag.so
 vendor/lib/libdsi_netctrl.so
@@ -1452,8 +1457,9 @@ vendor/lib64/libqmi_encdec.so
 vendor/lib64/libqmiservices.so
 
 # QRTR
-vendor/bin/qrtr-cfg
-vendor/bin/qrtr-lookup
+# qrtr-cfg/qrtr-lookup: QRTR debug tools
+#vendor/bin/qrtr-cfg
+#vendor/bin/qrtr-lookup
 vendor/bin/qrtr-ns
 vendor/lib/libqrtr.so
 vendor/lib64/libqrtr.so
@@ -1468,7 +1474,8 @@ vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so
 
 # RIL
 -product/app/QtiTelephonyService/QtiTelephonyService.apk
--product/app/datastatusnotification/datastatusnotification.apk
+# datastatusnotification: Qualcomm data-usage popup, unneeded
+#-product/app/datastatusnotification/datastatusnotification.apk
 -product/app/embms/embms.apk
 product/etc/permissions/telephony_product_privapp-permissions-qti.xml
 product/etc/permissions/embms.xml
@@ -1482,16 +1489,18 @@ product/framework/QtiTelephonyServicelibrary.jar
 -product/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk
 -vendor/app/IWlanService/IWlanService.apk
 vendor/bin/hw/qcrild
-vendor/bin/ATFWD-daemon
+# ATFWD / port-bridge: modem AT command forwarding and USB AT bridge, factory/diag only
+#vendor/bin/ATFWD-daemon
 vendor/bin/adpl
 vendor/bin/ks
 vendor/bin/mdm_helper
 vendor/bin/netmgrd
 vendor/bin/pd-mapper
-vendor/bin/port-bridge
+#vendor/bin/port-bridge
 vendor/bin/qti
 vendor/bin/rmt_storage
-vendor/bin/ssgtzd
+# ssgtzd: only clients are TrustZoneAccessService / feature_enabler, neither shipped; it crashes at boot (TZ race)
+#vendor/bin/ssgtzd
 vendor/bin/tftp_server
 vendor/etc/data/dsi_config.xml
 vendor/etc/data/netmgr_config.xml
@@ -1499,15 +1508,15 @@ vendor/etc/init/dataadpl.rc
 vendor/etc/init/dataqti.rc
 vendor/etc/init/init-qcril-data.rc
 vendor/etc/init/netmgrd.rc
-vendor/etc/init/port-bridge.rc
+#vendor/etc/init/port-bridge.rc
 vendor/etc/init/qcrild.rc
-vendor/etc/init/ssgtzd.rc
+#vendor/etc/init/ssgtzd.rc
 vendor/etc/init/vendor.qti.rmt_storage.rc
 vendor/etc/init/vendor.qti.tftp.rc
 vendor/etc/seccomp_policy/configstore@1.1.policy
 vendor/etc/seccomp_policy/mediacodec.policy
-vendor/etc/ssg/ta_config.json
-vendor/etc/ssg/tz_whitelist.json
+#vendor/etc/ssg/ta_config.json
+#vendor/etc/ssg/tz_whitelist.json
 vendor/lib/libconfigdb.so
 vendor/lib/liblqe.so
 vendor/lib/libmdmdetect.so
@@ -1892,9 +1901,9 @@ vendor/lib64/libintegration.so
 vendor/lib64/libtpm.so
 
 # Thermal engine
-vendor/bin/hw/vendor.semc.hardware.thermal@1.0-service
+# vendor/bin/hw/vendor.semc.hardware.thermal@1.0-service (unused, no SELinux domain even on stock)
 vendor/bin/thermal-engine
-vendor/etc/init/vendor.semc.hardware.thermal@1.0-service.rc
+# vendor/etc/init/vendor.semc.hardware.thermal@1.0-service.rc (unused, no SELinux domain even on stock)
 vendor/etc/init/init_thermal-engine.rc
 vendor/lib/hw/thermal.somc.so
 vendor/lib/liblights-core.so
@@ -1908,20 +1917,22 @@ vendor/lib64/libsomc_thermal.so
 vendor/lib64/libsys-utils.so
 vendor/lib64/libthermal_engine.so
 -vendor/lib64/libthermalclient.so
-vendor/lib64/vendor.semc.hardware.thermal@1.0.so
+# vendor/lib64/vendor.semc.hardware.thermal@1.0.so (unused, no SELinux domain even on stock)
 
 # Trusted Execution Environment connector
 # Trusted User Interface
 product/lib/vendor.qti.hardware.tui_comm@1.0.so
 product/lib64/vendor.qti.hardware.tui_comm@1.0.so
-vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti
-vendor/etc/init/vendor.qti.hardware.tui_comm@1.0-service-qti.rc
+# tui_comm: trusted-UI service, unused on Lineage (interface libs kept for libsecureui_svcsock)
+#vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti
+#vendor/etc/init/vendor.qti.hardware.tui_comm@1.0-service-qti.rc
 vendor/lib/vendor.qti.hardware.tui_comm@1.0.so
 vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so
 
 # Widevine DRM
 vendor/bin/hw/android.hardware.drm@1.2-service.widevine
-vendor/bin/wvkbd
+# wvkbd: Widevine keybox installer; no rc and no SELinux domain even on stock, never runs
+#vendor/bin/wvkbd
 vendor/etc/init/android.hardware.drm@1.2-service.widevine.rc
 vendor/lib/mediadrm/libwvdrmengine.so
 vendor/lib/libhdcprx_module.so
@@ -2068,8 +2079,8 @@ vendor/lib64/vendor.somc.hardware.swiqi@1.0-impl.so
 vendor/lib64/vendor.somc.hardware.swiqi@1.0.so
 
 # Modem
-vendor/bin/mlog_qmi_service
-vendor/etc/init/mlog_qmi_service.rc
+#vendor/bin/mlog_qmi_service
+#vendor/etc/init/mlog_qmi_service.rc
 
 # WLAN
 vendor/etc/wifi/WCNSS_qcom_cfg.ini

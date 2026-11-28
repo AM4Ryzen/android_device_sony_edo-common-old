@@ -193,6 +193,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     SemcCameraUI
 
+# No-op libidd for blobs that link Sony's IDD client (see libidd/idd.c)
+PRODUCT_PACKAGES += \
+    libidd
+
+# Thermal (AOSP passthrough service; loads Sony's thermal.somc.so like stock)
+PRODUCT_PACKAGES += \
+    android.hardware.thermal@1.0-impl \
+    android.hardware.thermal@1.0-service
+
 # Remove unwanted packages
 PRODUCT_PACKAGES += \
     RemovePackages
