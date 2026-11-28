@@ -81,3 +81,13 @@ fw.show_multiuserui=0
 android.hardware.ram.low=true
 ro.config.ksm=true
 ro.config.zram=false
+
+# Platform properties: must be set from system, not vendor (SELinux)
+persist.backup.ntpServer=0.pool.ntp.org
+wifi.aware.interface=wifi-aware0
+
+# Labelled as core props (bluetooth_prop/default_prop); vendor_init can't set them
+persist.demo.hdmirotationlock=false
+persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac
+rild.libpath=/vendor/lib64/libril-qc-hal-qmi.so
+ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.kona.api30

@@ -7,3 +7,6 @@ allow hal_nfc_default nfc_vendor_data_file:file create_file_perms;
 
 allow hal_nfc_default tad_socket:sock_file { write };
 allow hal_nfc_default tad:unix_stream_socket { connectto };
+
+# Core platform props are off-limits to vendor domains (Treble); stock has the same limit.
+dontaudit hal_nfc_default default_prop:file r_file_perms;

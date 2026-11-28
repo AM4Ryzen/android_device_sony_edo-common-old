@@ -103,7 +103,6 @@ vendor.voice.path.for.pcm.voip=true
 persist.bluetooth.a2dp_offload.disabled=false
 persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac
 persist.sys.fflag.override.settings_bluetooth_hearing_aid=true
-persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac
 persist.vendor.bt.aac_frm_ctl.enabled=true
 persist.vendor.bt.aac_vbr_frm_ctl.enabled=true
 persist.vendor.qcom.bluetooth.aac_frm_ctl.enabled=true
@@ -149,6 +148,9 @@ vendor.display.enable_async_powermode=0
 vendor.display.disable_hw_recovery_dump=1
 vendor.display.use_smooth_motion=0
 
+# Thermal
+ro.hardware.thermal=somc
+
 # DRM
 drm.service.enabled=true
 
@@ -159,7 +161,6 @@ ro.frp.pst=/dev/block/bootdevice/by-name/frp
 vendor.gatekeeper.disable_spu=true
 
 # GPS
-persist.backup.ntpServer=0.pool.ntp.org
 
 # Graphics
 debug.egl.hw=0
@@ -172,11 +173,9 @@ debug.sf.enable_advanced_sf_phase_offset=1
 debug.sf.high_fps_late_sf_phase_offset_ns=-4000000
 debug.sf.high_fps_early_phase_offset_ns=-4000000
 debug.sf.high_fps_early_gl_phase_offset_ns=-4000000
-persist.demo.hdmirotationlock=false
 persist.vendor.colorgamut.current.mode=1
 persist.sys.sf.color_saturation=1.0
 persist.sys.sf.color_mode=9
-ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.kona.api30
 ro.hardware.vulkan=adreno
 ro.hardware.egl=adreno
 ro.opengles.version=196610
@@ -215,7 +214,6 @@ persist.vendor.radio.procedure_bytes=SKIP
 persist.vendor.radio.rat_on=combine
 persist.vendor.radio.oem_socket=true
 persist.vendor.radio.enableadvancedscan=true
-rild.libpath=/vendor/lib64/libril-qc-hal-qmi.so
 ro.com.android.dataroaming=true
 
 # Sensors
@@ -230,5 +228,4 @@ vendor.usb.diag.func.name=diag
 vendor.usb.use_ffs_mtp=0
 
 # Wifi
-wifi.aware.interface=wifi-aware0
 

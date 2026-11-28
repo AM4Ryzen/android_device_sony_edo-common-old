@@ -476,7 +476,9 @@ low_ram=`getprop ro.config.low_ram`
 if [ "$ProductName" == "msmnile" ] || [ "$ProductName" == "kona" ] || [ "$ProductName" == "sdmshrike_au" ]; then
       # Enable ZRAM
       configure_zram_parameters
-      configure_read_ahead_kb_values
+      # read_ahead_kb is set by init.qcom.rc (vendor_init); this script's domain
+      # may not write it under enforcing, and the values match anyway.
+      #configure_read_ahead_kb_values
       echo 0 > /proc/sys/vm/page-cluster
       echo 100 > /proc/sys/vm/swappiness
 else
@@ -580,7 +582,9 @@ else
 
     configure_zram_parameters
 
-    configure_read_ahead_kb_values
+    # read_ahead_kb is set by init.qcom.rc (vendor_init); this script's domain
+    # may not write it under enforcing, and the values match anyway.
+    #configure_read_ahead_kb_values
 
     enable_swap
 fi
